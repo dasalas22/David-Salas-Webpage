@@ -3,13 +3,6 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/davidsal/public_html/
     - /usr/bin/cp -f ./*.html "$DEPLOYPATH"
-    - /usr/bin/cp -f css/*.css "$DEPLOYPATH/css/"
-    - /usr/bin/cp -f docs/*.pdf "$DEPLOYPATH/docs/"
-    - |
-      for file in img/*; do
-        case "$file" in
-          *.jpg|*.jpeg|*.png|*.gif|*.svg|*.webp|*.ico|*.avif|*.JPG|*.JPEG|*.PNG)
-            [ -f "$file" ] && /usr/bin/cp -f "$file" "$DEPLOYPATH/img/" || exit 1
-            ;;
-        esac
-      done
+    - /usr/bin/cp -Rf css "$DEPLOYPATH"
+    - /usr/bin/cp -Rf docs "$DEPLOYPATH"
+    - /usr/bin/cp -Rf img "$DEPLOYPATH"
