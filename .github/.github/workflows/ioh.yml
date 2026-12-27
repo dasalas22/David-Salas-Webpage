@@ -1,0 +1,152 @@
+name: Web en IOH
+
+# El primer push se omite. Activa IOH_AUTO=1 en Variables solo después de probar.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Comprobar solo lee. Publicar reemplaza los archivos que cambiaron."
+        required: true
+        type: choice
+        default: comprobar
+        options:
+          - comprobar
+          - publicar
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-ioh
+  cancel-in-progress: false
+
+jobs:
+  web:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.IOH_AUTO == '1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Obtener los archivos del sitio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Comparar con IOH y publicar solo si está activado
+        env:
+          IOH_HOST: ${{ secrets.IOH_HOST }}
+          IOH_USER: ${{ secrets.IOH_USER }}
+          IOH_PASSWORD: ${{ secrets.IOH_PASSWORD }}
+          PUBLICAR: ${{ github.event_name == 'push' || inputs.modo == 'publicar' }}
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          from pathlib import Path
+          from urllib.parse import quote
+          import os, re, secrets, subprocess
+
+          publicar = os.environ["PUBLICAR"] == "true"
+          host = os.environ.pop("IOH_HOST", "").strip()
+          user = os.environ.pop("IOH_USER", "").strip()
+          password = os.environ.pop("IOH_PASSWORD", "")
+          if not host or not user or not password:
+              raise SystemExit("Falta IOH_HOST, IOH_USER o IOH_PASSWORD en los secretos de Actions.")
+          if not re.fullmatch(r"[A-Za-z0-9.-]+", host) or "." not in host:
+              raise SystemExit("IOH_HOST debe ser el nombre del servidor, sin protocolo, ruta ni puerto.")
+          if ":" in user or any(ord(c) < 32 for c in user + password):
+              raise SystemExit("Revisa el usuario y la contraseña. Evita saltos de línea.")
+          # curl lee las credenciales por la entrada estándar. No se escriben en disco.
+          pair = (user + ":" + password).replace('\\', '\\\\').replace('"', '\\"')
+          config = ('user = "' + pair + '"\n').encode()
+
+          def transfer(remote, *args, missing_ok=False):
+              # FTPS explícito, puerto 21. Exige TLS y la validación del certificado.
+              command = [
+                  "curl", "-q", "--config", "-", "--silent", "--ssl-reqd",
+                  "--tlsv1.2", "--connect-timeout", "20", "--max-time", "180",
+                  "--ftp-skip-pasv-ip", "--globoff", *args,
+                  "ftp://" + host + ":21/" + quote(remote, safe="/")
+              ]
+              result = subprocess.run(command, input=config, stdout=subprocess.PIPE)
+              if result.returncode == 0:
+                  return result.stdout
+              if missing_ok and result.returncode == 78:
+                  return None
+              reason = {
+                  6: "Revisa IOH_HOST.",
+                  7: "Consulta a IOH si acepta conexiones externas por el puerto 21.",
+                  9: "Revisa el directorio y los permisos de la cuenta FTP.",
+                  21: "IOH rechazó el cambio de nombre del archivo temporal.",
+                  25: "Revisa la cuota y el permiso de escritura de la cuenta FTP.",
+                  28: "Tiempo agotado. Consulta si IOH permite FTPS pasivo desde GitHub Actions.",
+                  35: "Falló la conexión TLS. Consulta a IOH por FTPS explícito.",
+                  60: "El certificado no coincide o no es válido. Usa el servidor que indique IOH.",
+                  64: "El servidor no aceptó FTPS explícito. No desactives el cifrado.",
+                  67: "Comprueba el usuario FTP completo y la contraseña de esa cuenta.",
+                  78: "No se encontró el archivo. Comprueba que la cuenta abra la raíz del sitio."
+              }.get(result.returncode, "Revisa el acceso FTPS con IOH.")
+              raise SystemExit(f"Error de curl {result.returncode} en {remote}. {reason}")
+
+          # Solo páginas HTML de la raíz y recursos públicos de estas tres carpetas.
+          tipos = {".": {".html"}, "css": {".css"}, "docs": {".pdf"},
+                   "img": {".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".ico", ".avif"}}
+          files = []
+          for name in subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0"):
+              if not name or any(s.startswith(".") for s in Path(name).parts):
+                  continue
+              path = Path(name)
+              if path.suffix.lower() not in tipos.get(str(path.parent), set()):
+                  continue
+              if not path.is_file() or path.is_symlink() or path.parent.is_symlink():
+                  raise SystemExit(f"Revisa este enlace o archivo local: {name!r}")
+              if any(ord(c) < 32 or ord(c) == 127 for c in name):
+                  raise SystemExit("Un nombre de archivo contiene caracteres de control.")
+              if not path.stat().st_size or path.read_bytes()[:42].startswith(b"version https://git-lfs.github.com/spec/"):
+                  raise SystemExit(f"El archivo {name} está vacío o requiere Git LFS.")
+              files.append(name)
+          if "index.html" not in files:
+              raise SystemExit("Falta index.html en la raíz del repositorio.")
+
+          print("Comprobando la carpeta de destino por FTPS…")
+          index = transfer("index.html")
+          if b"David Salas Videla" not in index:
+              raise SystemExit("El index.html de destino no identifica a David Salas Videla. Revisa la carpeta.")
+          if b"David Salas Videla" not in Path("index.html").read_bytes():
+              raise SystemExit("Revisa el index.html local antes de publicar.")
+
+          changes = []
+          summary = ["## Web en IOH", "", "Modo: " + ("publicar" if publicar else "comprobar"), ""]
+          # Primero los recursos, luego las demás páginas y al final la portada.
+          for name in sorted(files, key=lambda n: (n == "index.html", "/" not in n, n)):
+              remote = index if name == "index.html" else transfer(name, missing_ok=True)
+              if remote is None:
+                  status = "Nuevo"
+              elif remote != Path(name).read_bytes():
+                  status = "Actualizar"
+              else:
+                  status = "Igual"
+              if status != "Igual":
+                  changes.append(name)
+              print(status, name)
+              summary.append(f"- {status} · `{name.replace(chr(96), '')}`")
+
+          if not publicar:
+              message = f"Prueba terminada. {len(changes)} cambios previstos. No se escribió en IOH."
+          else:
+              for name in changes:
+                  path = Path(name)
+                  tmp = "ioh-" + secrets.token_hex(12) + ".tmp"
+                  print("Publicando", name)
+                  # Renombrar solo después de completar la transferencia del archivo.
+                  transfer(str(path.with_name(tmp)), "--upload-file", name,
+                           "--quote", "-RNFR " + tmp, "--quote", "-RNTO " + path.name)
+                  if transfer(name) != path.read_bytes():
+                      raise SystemExit(f"No se pudo verificar el contenido de {name}.")
+              message = f"Publicación terminada. {len(changes)} archivos actualizados y verificados."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+              report.write("\n".join(summary + ["", message, ""]))
+          PY
