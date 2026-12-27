@@ -1,0 +1,41 @@
+name: Diagnostico IOH
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar conexion FTPS
+        run: |
+          python3 -u - <<'PY'
+          import socket
+          import ssl
+          import ftplib
+
+          for host in ["ftp.davidsalasvidela.cl", "hs1.ioh.cl"]:
+              print(f"\n===== {host} =====")
+
+              try:
+                  print("1. Resolviendo DNS")
+                  print(socket.gethostbyname(host))
+
+                  print("2. Conectando al puerto 21")
+                  ftp = ftplib.FTP_TLS(
+                      context=ssl.create_default_context(),
+                      timeout=15
+                  )
+                  print(ftp.connect(host, 21))
+
+                  print("3. Negociando cifrado TLS")
+                  print(ftp.auth())
+
+                  print("Conexion segura establecida")
+                  ftp.close()
+
+              except Exception as e:
+                  print(f"ERROR: {type(e).__name__}: {e}")
+          PY
