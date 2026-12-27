@@ -8,11 +8,10 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&amp;display=swap" rel="stylesheet">
 
 	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<link rel="stylesheet" href="css/network.css">
-	<script src="https://kit.fontawesome.com/00387f799e.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -106,7 +105,9 @@
 				button.setAttribute('aria-pressed', button.dataset.country === entry.country);
 			});
 			panel.querySelector('h2').textContent = entry.country + ' · ' + entry.people.length;
-			panel.querySelector('ul').replaceChildren(...entry.people.map(([name, institution, url]) => {
+			const list = panel.querySelector('ul');
+			list.textContent = '';
+			entry.people.forEach(([name, institution, url]) => {
 				const item = document.createElement('li');
 				const author = document.createElement(url ? 'a' : 'strong');
 				author.textContent = name;
@@ -115,13 +116,13 @@
 					author.target = '_blank';
 					author.rel = 'noopener noreferrer';
 					const icon = document.createElement('i');
-					icon.className = 'fa fa-external-link';
+					icon.className = 'icon external-link';
 					icon.setAttribute('aria-hidden', 'true');
 					author.append(' ', icon);
 				}
 				item.append(author, institution);
-				return item;
-			}));
+				list.appendChild(item);
+			});
 		}
 
 		const codes = {
@@ -132,13 +133,13 @@
 			const tab = document.createElement('button');
 			tab.textContent = tab.dataset.country = entry.country;
 			tab.setAttribute('aria-controls', 'collaborators');
-			const pin = tab.cloneNode(true);
+			const pin = tab.cloneNode(false);
 			pin.className = entry.side;
 			pin.setAttribute('aria-label', entry.country);
 			const label = document.createElement('span');
 			label.textContent = entry.country === 'United States' ? 'USA' : entry.country;
 			label.dataset.code = codes[entry.country];
-			pin.replaceChildren(label);
+			pin.appendChild(label);
 			// Same equirectangular bounds as the base map: 180°W–180°E, 85°N–65°S.
 			const x = (entry.lon + 180) / 360 * 100;
 			const y = (85 - entry.lat) / 150 * 100;
@@ -146,12 +147,13 @@
 			pin.style.top = y + '%';
 			// Stagger European labels while keeping their markers on the map.
 			if (entry.label) {
-				const dx = entry.label[0] - x;
-				const dy = (entry.label[1] - y) * 450 / 1080;
-				label.style.left = dx + 'cqw';
-				label.style.top = dy + 'cqw';
+				// Offsets are percentages of the square pin, 1.32% of the map width.
+				const dx = (entry.label[0] - x) / 1.32 * 100;
+				const dy = (entry.label[1] - y) / 3.168 * 100;
+				label.style.left = (50 + dx) + '%';
+				label.style.top = (50 + dy) + '%';
 				const line = document.createElement('i');
-				line.style.width = Math.hypot(dx, dy) + 'cqw';
+				line.style.width = Math.hypot(dx, dy) + '%';
 				line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
 				pin.append(line);
 			}
