@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&amp;display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<link rel="stylesheet" href="css/network.css">
+	<link rel="stylesheet" href="css/network.css?v=2">
 </head>
 <body>
 
@@ -129,13 +129,14 @@
 		};
 		for (const entry of network) {
 			const tab = document.createElement('button');
+			tab.type = 'button';
 			tab.textContent = tab.dataset.country = entry.country;
 			tab.setAttribute('aria-controls', 'collaborators');
 			const pin = tab.cloneNode(false);
 			pin.className = entry.side;
 			pin.setAttribute('aria-label', entry.country);
 			const label = document.createElement('span');
-			label.textContent = entry.country === 'United States' ? 'USA' : entry.country;
+			label.dataset.name = entry.country === 'United States' ? 'USA' : entry.country;
 			label.dataset.code = codes[entry.country];
 			pin.appendChild(label);
 			// Same equirectangular bounds as the base map: 180°W–180°E, 85°N–65°S.

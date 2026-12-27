@@ -1,5 +1,7 @@
 .atlas {
 	background: var(--navy);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 	line-height: normal;
 	color: var(--negro);
 	border-radius: 12px;
@@ -13,13 +15,17 @@
 		radial-gradient(ellipse, #123558, #071b32);
 }
 .atlas button {
-	font: inherit;
 	-webkit-appearance: none;
 	appearance: none;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font: inherit;
 	border-radius: 0;
 	cursor: pointer;
 	color: var(--suave);
-	background: transparent;
+	background: none;
+	box-shadow: none;
 	border: none;
 }
 .atlas button:focus-visible { outline: 2px solid #ffcf76; outline-offset: -2px; }
@@ -29,7 +35,6 @@
 	height: 3.168%;
 	overflow: visible;
 	transform: translate(-50%, -50%);
-	padding: 0;
 	font-size: 13px;
 }
 .world button::before {
@@ -52,12 +57,14 @@
 	top: 50%;
 }
 .world span {
+	background: transparent;
 	font-weight: bold;
 	transform: translateY(-50%);
 	white-space: nowrap;
 	padding: 5px 9px;
 	text-shadow: 0 1px 4px #001022, 0 0 6px #001022;
 }
+.world span::after { content: attr(data-name); }
 .world .left span { transform: translate(-100%, -50%); }
 .world i {
 	height: 1px;
@@ -67,7 +74,11 @@
 	pointer-events: none;
 }
 .world button:focus-visible span { outline: 2px solid #ffcf76; }
-.atlas button:hover, .atlas button[aria-pressed=true] { color: #ffd386; }
+.atlas button[aria-pressed=true] { color: #ffd386; }
+@media (hover: hover) {
+	.atlas button:hover { color: #ffd386; }
+}
+.countries, .countries button { background: #0b233e; }
 .countries {
 	display: flex;
 	flex-wrap: wrap;
@@ -75,9 +86,9 @@
 }
 .countries button {
 	flex: 1 0 15%;
-	white-space: nowrap;
+	min-height: 44px;
 	font-size: 14px;
-	padding: 12px 6px;
+	padding: 8px 2px;
 	border-bottom: 3px solid transparent;
 }
 .countries button[aria-pressed=true] { border-color: #ffbe53; background: #153453; }
@@ -95,9 +106,10 @@
 #collaborators a, #collaborators strong { color: var(--head-list); display: block; font-weight: bold; font-size: 17px; margin-bottom: 5px; }
 @media (max-width: 640px) {
 	#collaborators ul { grid-template-columns: 1fr; }
-	.countries button { flex-basis: 29%; font-size: 13px; }
+	.countries { display: grid; grid-template-columns: repeat(3, 1fr); }
+	.countries button { font-size: 13px; }
 	.world button::before { box-shadow: none; }
 	.world button[aria-pressed=true]::before { box-shadow: 0 0 0 2px #ffbe533d; }
-	.world span { padding: 1px 4px; font-size: 0; }
-	.world span::after { content: attr(data-code); font-size: 10px; line-height: 11px; }
+	.world span { padding: 1px 4px; font-size: 10px; line-height: 11px; }
+	.world span::after { content: attr(data-code); }
 }
