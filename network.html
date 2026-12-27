@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&amp;display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<link rel="stylesheet" href="css/network.css?v=2">
+	<link rel="stylesheet" href="css/network.css?v=4">
 </head>
 <body>
 
@@ -41,59 +41,59 @@
 		// Country markers use longitude and latitude. Label directions keep nearby names apart.
 		const network = [
 			{ country: 'Australia', lon: 134, lat: -25, side: 'left', people: [
-				["Andrés Fielbaum", "University of Sydney", "https://andresfielbaum.com/"],
-				["Vera Roshchina", "UNSW Sydney", "https://www.veraroshchina.com/"]
+				["Andrés Fielbaum", "University of Sydney", "https://andresfielbaum.com/", "andres-fielbaum.jpg"],
+				["Vera Roshchina", "UNSW Sydney", "https://www.veraroshchina.com/", "vera-roshchina.jpg"]
 			]},
 			{ country: 'Austria', lon: 15, lat: 47, side: 'right', label: [64, 29], people: [
-				["Aris Daniilidis", "TU Wien", "https://www.arisdaniilidis.at"],
-				["Trí Minh Lê", "University of Vienna", "https://sites.google.com/view/tri-minh-le/"],
-				["Sebastián Tapia-García", "TU Wien", "https://sites.google.com/view/sebastian-tapia-garcia/home"]
+				["Aris Daniilidis", "TU Wien", "https://www.arisdaniilidis.at", "aris-daniilidis.jpg"],
+				["Trí Minh Lê", "University of Vienna", "https://sites.google.com/view/tri-minh-le/", "tri-minh-le.png"],
+				["Sebastián Tapia-García", "TU Wien", "https://sites.google.com/view/sebastian-tapia-garcia/home", "sebastian-tapia-garcia.jpg"]
 			]},
 			{ country: 'Canada', lon: -102, lat: 57, side: 'left', people: [
-				["Andre A. Cire", "Rotman School of Management · University of Toronto", "https://www.andre-cire.com/index.html"],
-				["Francesco Morri", "Polytechnique Montréal", "https://francescomorri.github.io/"],
-				["Gonzalo Romero", "Rotman School of Management · University of Toronto", "https://www.rotman.utoronto.ca/the-rotman-experience/our-community/people/romero-gonzalo/"]
+				["Andre A. Cire", "Rotman School of Management · University of Toronto", "https://www.andre-cire.com/index.html", "andre-a-cire.jpg"],
+				["Francesco Morri", "Polytechnique Montréal", "https://francescomorri.github.io/", "francesco-morri.jpg"],
+				["Gonzalo Romero", "Rotman School of Management · University of Toronto", "https://www.rotman.utoronto.ca/the-rotman-experience/our-community/people/romero-gonzalo/", "gonzalo-romero.jpg"]
 			]},
 			{ country: 'Chile', lon: -71, lat: -34, side: 'right', people: [
-				["Mario Bravo", "Universidad de Santiago de Chile", "https://sites.google.com/site/mbravogon/"],
+				["Mario Bravo", "Universidad de Santiago de Chile", "https://sites.google.com/site/mbravogon/", "mario-bravo.jpg"],
 				["Gonzalo Contador", "Universidad Técnica Federico Santa María"],
-				["Rafael Correa", "Centro de Modelamiento Matemático · Universidad de Chile", "https://www.cmm.uchile.cl/en/?persona=rafael-correa"],
-				["Gianfranco Liberona", "Colegio Marista de Rancagua", "https://cl.linkedin.com/in/gianfranco-liberona-henr%C3%ADquez-3497b1117"],
-				["Mirabel Mendoza", "Universidad de O’Higgins", "https://www.uoh.cl/investigacion/academico/mirabel-mendoza-cadena/"],
-				["Gonzalo Muñoz", "Universidad de Chile", "https://gonzalomunoz.org/"],
-				["Pedro Pérez-Aros", "Centro de Modelamiento Matemático · Universidad de Chile", "https://www.cmm.uchile.cl/en/?persona=pedro-perez"],
-				["Anton Svensson", "Universidad de O’Higgins", "https://www.uoh.cl/investigacion/academico/anton-svensson-graan/"],
-				["Francisco Venegas Martínez", "Universidad de O’Higgins", "https://sites.google.com/view/francisco-venegas-m/about-me"],
-				["Víctor Verdugo", "Pontificia Universidad Católica de Chile", "https://sites.google.com/view/vverdugo/home"],
-				["Emilio Vilches", "Universidad de O’Higgins", "https://sites.google.com/uoh.cl/emiliovilches"]
+				["Rafael Correa", "Centro de Modelamiento Matemático · Universidad de Chile", "https://www.cmm.uchile.cl/en/?persona=rafael-correa", "rafael-correa.jpg"],
+				["Gianfranco Liberona", "Colegio Marista de Rancagua", "https://cl.linkedin.com/in/gianfranco-liberona-henr%C3%ADquez-3497b1117", "gianfranco-liberona.png"],
+				["Mirabel Mendoza", "Universidad de O’Higgins", "https://www.uoh.cl/investigacion/academico/mirabel-mendoza-cadena/", "mirabel-mendoza.jpg"],
+				["Gonzalo Muñoz", "Universidad de Chile", "https://gonzalomunoz.org/", "gonzalo-munoz.jpg"],
+				["Pedro Pérez-Aros", "Centro de Modelamiento Matemático · Universidad de Chile", "https://www.cmm.uchile.cl/en/?persona=pedro-perez", "pedro-perez-aros.jpg"],
+				["Anton Svensson", "Universidad de O’Higgins", "https://www.uoh.cl/investigacion/academico/anton-svensson-graan/", "anton-svensson.jpg"],
+				["Francisco Venegas Martínez", "Universidad de O’Higgins", "https://sites.google.com/view/francisco-venegas-m/about-me", "francisco-venegas-martinez.jpg"],
+				["Víctor Verdugo", "Pontificia Universidad Católica de Chile", "https://sites.google.com/view/vverdugo/home", "victor-verdugo.jpg"],
+				["Emilio Vilches", "Universidad de O’Higgins", "https://sites.google.com/uoh.cl/emiliovilches", "emilio-vilches.jpg"]
 			]},
 			{ country: 'France', lon: 2, lat: 47, side: 'left', label: [42, 19], people: [
-				["Didier Aussel", "Université de Perpignan Via Domitia"],
-				["Jérôme Bolte", "Toulouse School of Economics", "https://www.tse-fr.eu/people/jerome-bolte"],
-				["Luce Brotcorne", "Inria Lille", "https://researchers.lille.inria.fr/brotcorn/"],
-				["Stéphane Gaubert", "Inria Saclay · École Polytechnique", "https://www.cmap.polytechnique.fr/~gaubert/"],
-				["Hélène Le Cadre", "Inria Lille", "https://sites.google.com/site/helenelecadre/whoiam"],
-				["Henri Lefebvre", "CNRS · LIRMM, Montpellier", "https://henrilefebvre.com/"],
+				["Didier Aussel", "PROMES · CNRS / Université de Perpignan Via Domitia", null, "didier-aussel.jpg"],
+				["Jérôme Bolte", "Toulouse School of Economics", "https://www.tse-fr.eu/people/jerome-bolte", "jerome-bolte.jpg"],
+				["Luce Brotcorne", "Inria Lille", "https://researchers.lille.inria.fr/brotcorn/", "luce-brotcorne.jpg"],
+				["Stéphane Gaubert", "Inria Saclay · École Polytechnique", "https://www.cmap.polytechnique.fr/~gaubert/", "stephane-gaubert.jpg"],
+				["Hélène Le Cadre", "Inria Lille", "https://sites.google.com/site/helenelecadre/whoiam", "helene-le-cadre.jpg"],
+				["Henri Lefebvre", "CNRS · LIRMM, Montpellier", "https://henrilefebvre.com/", "henri-lefebvre.jpg"],
 				["Nathalie Mazet", "PROMES · CNRS / Université de Perpignan Via Domitia", "https://www.researchgate.net/profile/Nathalie-Mazet"],
-				["Laurent Miclo", "Institut de Mathématiques de Toulouse · CNRS", "https://www.tse-fr.eu/people/laurent-miclo"],
-				["Ludovic Montastruc", "Toulouse INP · ENSIACET"],
-				["Edouard Pauwels", "Toulouse School of Economics", "https://edouardpauwels.fr/"],
-				["Maxime Perier-Muzet", "PROMES · CNRS / Université de Perpignan Via Domitia"],
-				["Lionel Thibault", "Université de Montpellier", "https://imag.umontpellier.fr/?id=152&page_id=524"]
+				["Laurent Miclo", "Institut de Mathématiques de Toulouse · CNRS", "https://www.tse-fr.eu/people/laurent-miclo", "laurent-miclo.jpg"],
+				["Ludovic Montastruc", "Toulouse INP · ENSIACET", null, "ludovic-montastruc.jpg"],
+				["Edouard Pauwels", "Toulouse School of Economics", "https://edouardpauwels.fr/", "edouard-pauwels.jpg"],
+				["Maxime Perier-Muzet", "PROMES · CNRS / Université de Perpignan Via Domitia", null, "maxime-perier-muzet.jpg"],
+				["Lionel Thibault", "Université de Montpellier", "https://thibault.xyz", "lionel-thibault.jpeg"]
 			]},
 			{ country: 'Germany', lon: 10, lat: 52, side: 'right', label: [64, 16], people: [
-				["Martin Schmidt", "Trier University", "https://martin-schmidt.science/about/"]
+				["Martin Schmidt", "Trier University", "https://martin-schmidt.science/about/", "martin-schmidt.jpg"]
 			]},
 			{ country: 'Peru', lon: -76, lat: -10, side: 'left', people: [
-				["Orestes Bueno", "Universidad del Pacífico", "https://ciup.up.edu.pe/investigadores/orestes-bueno/"],
-				["John Cotrina", "Universidad del Pacífico", "https://faculty.up.edu.pe/en/persons/john-edwin-cotrina-asto/"],
-				["Yboon García", "Universidad del Pacífico", "https://ciup.up.edu.pe/investigadores/yboon-garcia/"]
+				["Orestes Bueno", "Universidad del Pacífico", "https://ciup.up.edu.pe/investigadores/orestes-bueno/", "orestes-bueno.jpg"],
+				["John Cotrina", "Universidad del Pacífico", "https://faculty.up.edu.pe/en/persons/john-edwin-cotrina-asto/", "john-cotrina.jpg"],
+				["Yboon García", "Universidad del Pacífico", "https://ciup.up.edu.pe/investigadores/yboon-garcia/", "yboon-garcia.jpg"]
 			]},
 			{ country: 'Switzerland', lon: 8, lat: 46.7, side: 'right', label: [59, 43], people: [
-				["Andrés Cristi", "EPFL", "https://www.andrescristi.com/home"]
+				["Andrés Cristi", "EPFL", "https://www.andrescristi.com/home", "andres-cristi.jpg"]
 			]},
 			{ country: 'United States', lon: -99, lat: 38, side: 'left', people: [
-				["Francisco Castro", "UCLA Anderson School of Management", "https://www.anderson.ucla.edu/faculty-and-research/decisions-operations-and-technology-management/faculty/castro"]
+				["Francisco Castro", "UCLA Anderson School of Management", "https://www.anderson.ucla.edu/faculty-and-research/decisions-operations-and-technology-management/faculty/castro", "francisco-castro.jpg"]
 			]}
 		];
 
@@ -105,7 +105,7 @@
 			panel.querySelector('h2').textContent = entry.country + ' · ' + entry.people.length;
 			const list = panel.querySelector('ul');
 			list.textContent = '';
-			entry.people.forEach(([name, institution, url]) => {
+			entry.people.forEach(([name, institution, url, photo]) => {
 				const item = document.createElement('li');
 				const author = document.createElement(url ? 'a' : 'strong');
 				author.textContent = name;
@@ -118,7 +118,20 @@
 					icon.setAttribute('aria-hidden', 'true');
 					author.append(' ', icon);
 				}
-				item.append(author, institution);
+				const portrait = document.createElement('span');
+				portrait.className = 'collaborator-portrait';
+				portrait.setAttribute('aria-hidden', 'true');
+				if (photo) {
+					const image = document.createElement('img');
+					image.alt = '';
+					image.addEventListener('error', () => image.remove());
+					image.src = 'img/collaborators/' + photo;
+					portrait.appendChild(image);
+				}
+				const details = document.createElement('div');
+				details.className = 'collaborator-details';
+				details.append(author, institution);
+				item.append(portrait, details);
 				list.appendChild(item);
 			});
 		}
