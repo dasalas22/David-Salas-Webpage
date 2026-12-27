@@ -62,19 +62,20 @@ header { background: var(--blanco); border-bottom: 1px solid var(--rule); }
 
 h1, h2, h3, h4 {
 	font-family: Quicksand, Helvetica, sans-serif;
-	font-weight: 300;
+	font-weight: 500;
 	color: var(--heading);
 	line-height: 1.25;
 	text-wrap: balance;
 }
-h1 { font-size: clamp(2rem, 5vw, 2.65rem); margin: 0 0 20px; }
+h1 { font-weight: 300; font-size: clamp(2rem, 5vw, 2.65rem); margin: 0 0 20px; }
 h2 { font-size: 1.55rem; margin: 0 0 16px; }
 main > h2 {
 	margin-top: 38px;
 	padding-bottom: 10px;
 	border-bottom: 1px solid var(--rule);
 }
-h3 { font-size: 1.2rem; margin: 24px 0 7px; }
+main > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.2rem; margin: 24px 0 7px; color: var(--accent); }
 h4 { font-size: 1.1rem; margin: 0 0 5px; color: var(--head-list); }
 p { margin: 0 0 18px; }
 small { color: var(--muted); font-size: .92rem; }
@@ -103,7 +104,7 @@ li > h3:first-child { margin-top: 0; }
 }
 .column-tarjeta { line-height: 1.85; }
 .column-tarjeta h1 { margin-bottom: 8px; }
-.column-tarjeta h3 { margin-top: 0; color: var(--head-list); }
+.column-tarjeta h3 { margin-top: 0; }
 .column-tarjeta p { line-height: 1.5; margin-bottom: 12px; }
 
 @media (max-width: 720px) {
